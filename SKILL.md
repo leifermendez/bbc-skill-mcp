@@ -146,7 +146,13 @@ Keep messages short (~160 chars) for readability; WhatsApp does **not** truncate
 type: "add_ig_comment_reply", message: "¡Gracias por comentar! Te escribimos por DM 🙌"
 ```
 
-Instagram only. Public reply under the comment, not a DM. It works in any flow a comment reaches: a keyword flow whose keyword is in the comment text (checked first) or the `EVENTS.IG_COMMENT` flow (comments that match no keyword). When a DM reaches the same flow there is no comment: this step is skipped and the rest runs. `message` required, max 2100 chars, `{ref}` allowed, no plugins. Put it first and the DM as an `add_text` after it. Copying a flow: keep this step, it is not optional.
+Instagram only. Public reply under the comment, not a DM. Put it first and the DM as an `add_text` after it. A comment reaches, in this order:
+
+1. A keyword flow whose keyword is in the comment text (the common case: one flow per word).
+2. `EVENTS.IG_COMMENT`: comments that match no keyword.
+3. `EVENTS.WELCOME`: only when the bot has no `EVENTS.IG_COMMENT` flow.
+
+Reached by a DM, or in `EVENTS.MEDIA` / `EVENTS.ACTION` (no comment gets there), the step is skipped and the rest runs. `message` required, max 2100 chars, `{ref}` allowed, no plugins. Copying a flow: keep this step, it is not optional.
 
 ### add_chatpdf — AI-powered assistant (Pattern 2, DEFAULT)
 
