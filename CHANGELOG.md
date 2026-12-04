@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-04 — Sync with the app copy, `add_ig_comment_reply`
+
+`SKILL.md` is now byte-identical to the copy the app installs for every user
+(`builderbot-cloud`, `scripts/ironclaw/skills/bbc-skill-tool/SKILL.md`). This
+repo had stayed on v2.4 (2026-10-24) while the app copy kept changing, and
+`bootstrap-reborn.sh` overwrites the app copy with this one.
+
+### Added
+
+- **`add_ig_comment_reply`** in the closed `type` list, with its shape: public
+  reply to an Instagram comment (not a DM), in an `EVENTS.IG_COMMENT` flow,
+  `message` required (max 2100 chars, `{ref}` allowed), no plugins; a DM goes in
+  a following `add_text`. The MCP accepts it since 2026-12-04; without it in the
+  list the agent never tried it and copied comment flows without that step.
+
+### Changed (from the app copy, 2026-11-10 → 2026-11-19)
+
+- Deploy `create` / `reboot` / `delete` answer `confirmation_required` until
+  called again with `confirm: true`.
+- Event flags: a voice flow either answers (AI answer, `transcribeAudio`) or
+  routes (both flags, 0 answers); media and document flags only feed an AI answer.
+- Rule examples compare the text with `conditionValue` (never empty with
+  `includes`); a capture must lead somewhere; `add_intent` goes last with at
+  least two rules; handoff is `add_text` → `add_forward_message` → `add_mute`.
+- Google Calendar actions are `get_agenda | create_event | update_event | cancel_event`.
+- Default bot: one `add_chatpdf` on `EVENTS.WELCOME`; keyword flows only when
+  the person asks for a bot without AI.
+
 ## v2.4 — Strict MCP answer contract, project settings & runtime guards
 
 Aligns the skill with `builderbot-mcp-http` `schemaVersion = 2`. Inputs are now
