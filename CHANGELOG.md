@@ -10,9 +10,11 @@ repo had stayed on v2.4 (2026-10-24) while the app copy kept changing, and
 ### Added
 
 - **`add_ig_comment_reply`** in the closed `type` list, with its shape: public
-  reply to an Instagram comment (not a DM), in an `EVENTS.IG_COMMENT` flow,
-  `message` required (max 2100 chars, `{ref}` allowed), no plugins; a DM goes in
-  a following `add_text`. The MCP accepts it since 2026-12-04; without it in the
+  reply to an Instagram comment (not a DM). It runs in any flow a comment
+  reaches: a keyword flow whose keyword is in the comment text (checked first)
+  or the `EVENTS.IG_COMMENT` flow (comments that match no keyword); reached by a
+  DM it is skipped. `message` required (max 2100 chars, `{ref}` allowed), no
+  plugins; a DM goes in a following `add_text`. The MCP accepts it since 2026-12-04; without it in the
   list the agent never tried it and copied comment flows without that step.
 
 ### Changed (from the app copy, 2026-11-10 → 2026-11-19)
