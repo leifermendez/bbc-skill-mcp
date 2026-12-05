@@ -2,6 +2,8 @@
 
 Agent skill for building, configuring, validating, and deploying conversational WhatsApp/Instagram/Telegram bots on **BuilderBot Cloud (BBC)** through the `builderbot-mcp-http` server (`schemaVersion = 2`).
 
+> **`SKILL.md` is a mirror. Do not edit it here.** The source is `scripts/ironclaw/skills/bbc-skill-tool/SKILL.md` in `builderbot-cloud`, the copy the app installs for every user. A workflow there (`mirror-bbc-skill.yml`) pushes it to this repo when a change reaches production; a manual edit here is overwritten by the next one.
+
 ---
 
 ## Repository Structure
